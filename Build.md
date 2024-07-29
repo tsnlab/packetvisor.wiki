@@ -1,4 +1,4 @@
-# Build Errors and solutions
+# Build errors and solutions
 Here is a list of errors that might occur when executing `cargo build -r --examples` and the following solutions to the error.
 
 ## Missing submodules
