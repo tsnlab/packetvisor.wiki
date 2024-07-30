@@ -18,7 +18,7 @@ process didn't exit successfully: /.../packetvisor/target/release/build/packetvi
 
 - When the submodule "bpftool" is not updated recursively, error may occur as shown below. Update the submodule with `git submodule update --init --recursive`.
 ```
---- stderr
+  --- stderr
   make[1]: *** /.../packetvisor/target/release/build/packetvisor-dbb39ee45b721ffe/out/bpftool/libbpf/src: No such file or directory.  Stop.
   make: *** [Makefile:44: /.../packetvisor/target/release/build/packetvisor-dbb39ee45b721ffe/out/bpftool/src/libbpf/libbpf.a] Error 2
   thread 'main' panicked at build.rs:44:5:
@@ -28,7 +28,7 @@ process didn't exit successfully: /.../packetvisor/target/release/build/packetvi
 - Missing submodule "xdp-tools" will cause error as shown below. Update the submodule with `git submodule update --init --recursive`, and try building again.
 ```
 make: Leaving directory '/.../packetvisor/target/release/build/packetvisor-dbb39ee45b721ffe/out/bpftool/src'
---- stderr
+  --- stderr
   make: *** No rule to make target 'libxdp'.  Stop.
   thread 'main' panicked at build.rs:56:5:
   Failed to build libxdp
@@ -36,7 +36,7 @@ make: Leaving directory '/.../packetvisor/target/release/build/packetvisor-dbb39
 
 - When the submodule "xdp-tools" is not updated recursively, error may occur as shown below. Update the submodule with `git submodule update --init --recursive`.
 ```
---- stderr
+  --- stderr
   fatal: not a git repository: /.../packetvisor/target/release/build/packetvisor-dbb39ee45b721ffe/out/xdp-tools/../.git/modules/xdp-tools
   make[2]: *** libbpf/src: No such file or directory.  Stop.
   make[1]: *** [Makefile:50: libbpf/src/libbpf.a] Error 2
@@ -48,7 +48,7 @@ make: Leaving directory '/.../packetvisor/target/release/build/packetvisor-dbb39
 ## Missing packages
 - Missing llvm, install with `apt-get install llvm`.
 ```
---- stderr
+  --- stderr
   make: llvm-strip: No such file or directory
   make: *** [Makefile:209: pid_iter.bpf.o] Error 127
   thread 'main' panicked at build.rs:44:5:
@@ -57,7 +57,7 @@ make: Leaving directory '/.../packetvisor/target/release/build/packetvisor-dbb39
 
 - Missing libelf-dev, install with `apt-get install libelf-dev`.
 ```
---- stderr
+  --- stderr
   Package libelf was not found in the pkg-config search path.
   Perhaps you should add the directory containing `libelf.pc'
   to the PKG_CONFIG_PATH environment variable
@@ -74,7 +74,7 @@ make: Leaving directory '/.../packetvisor/target/release/build/packetvisor-dbb39
 
 - Missing gcc-multilib, install with `apt-get install gcc-multilib`.
 ```
---- stderr
+  --- stderr
   In file included from xdp-dispatcher.c:3:
   In file included from ../../headers/linux/bpf.h:11:
   /usr/include/linux/types.h:5:10: fatal error: 'asm/types.h' file not found
@@ -100,7 +100,7 @@ make: Leaving directory '/.../packetvisor/target/release/build/packetvisor-dbb39
 
 - Missing make, install with  `apt-get install make`.
 ```
---- stdout
+  --- stdout
   cargo:rerun-if-changed=build.rs
   cargo:rerun-if-changed=Cargo.lock
   Build bpftool on /.../packetvisor/target/release/build/packetvisor-dbb39ee45b721ffe/out/bpftool
